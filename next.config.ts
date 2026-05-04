@@ -14,7 +14,7 @@ class VeliteWebpackPlugin {
 }
 
 const nextConfig: NextConfig = {
-  output: 'export',
+  output: process.env.NODE_ENV === 'production' ? 'export' : undefined,
   images: { unoptimized: true },
   webpack: (config) => {
     config.plugins.push(new VeliteWebpackPlugin())
